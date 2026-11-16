@@ -16,36 +16,41 @@ The project is developed as a hands-on engineering portfolio focused on Linux in
 
 ## Current Status
 
-**In development — initial implementation available.**
+**In development — modular system information implementation available.**
 
-The first implementation retrieves operating system identification information using the `uname()` interface.
+The current implementation retrieves basic operating system information through the `uname()` interface.
 
-The codebase is being progressively organized into independent modules, with an emphasis on understanding the relationship between C applications, system interfaces, and the Linux kernel.
+The application has a modular C structure, a GNU Make build system, and automated tests for the System Information module.
+
+The project is being developed incrementally, with an emphasis on understanding the relationship between userspace applications, Linux interfaces, and the kernel.
 
 ## Implemented Features
 
-- [x] Initial C implementation
 - [x] Operating system identification using `uname()`
-- [x] Kernel release and machine information retrieval
-- [ ] Modular system information architecture
-- [ ] Automated test suite
+- [x] Kernel release and machine architecture retrieval
+- [x] Modular System Information interface
+- [x] Separation between data retrieval and application output
+- [x] GNU Make build configuration
+- [x] Automated tests for valid and invalid function arguments
+- [x] Technical documentation for the System Information module
 
 ## Planned Features
 
-- System and kernel information
 - Memory information through `/proc/meminfo`
 - System uptime through `/proc/uptime`
 - Process inspection through `/proc`
 - Human-readable and JSON output
-- Automated testing and continuous integration
+- Additional automated tests
+- Continuous integration
 - Documented system-call experiments using `strace`
+- Further investigation of Linux kernel interfaces
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| C | Systems programming |
-| Ubuntu Linux | Development and target environment |
+| C (C17) | Systems programming |
+| Linux | Development and target environment |
 | GCC | Compilation |
 | GNU Make | Build automation |
 | Git | Version control |
@@ -53,7 +58,7 @@ The codebase is being progressively organized into independent modules, with an 
 
 ## Requirements
 
-- Ubuntu Linux
+- Linux environment
 - GCC
 - GNU Make
 - Git
@@ -69,51 +74,72 @@ cd linux-system-explorer
 
 ### Build
 
-Compile the current implementation:
+Compile the application:
 
 ```bash
-gcc -Wall -Wextra -Wpedantic src/computador.c -o computador
+make
 ```
 
 ### Run
 
 ```bash
-./computador
+./linux-system-explorer
 ```
 
-> The build process will be migrated to GNU Make as the project architecture evolves.
+### Run Tests
+
+Compile and execute the automated tests:
+
+```bash
+make test
+```
+
+### Clean
+
+Remove generated application and test binaries:
+
+```bash
+make clean
+```
 
 ## Project Structure
 
 ```text
 linux-system-explorer/
 ├── docs/
+│   ├── modules/
+│   │   └── system-info.md
 │   ├── architecture.md
-│   ├── development-log/
 │   ├── syscall-notes.md
 │   └── testing.md
+├── include/
+│   └── system_info.h
 ├── src/
-├── scripts/
+│   ├── main.c
+│   ├── system_info.c
+│   └── computador.c
 ├── tests/
-│   └── fixtures/
+│   └── test_system_info.c
+├── .gitignore
 ├── Makefile
 ├── README.md
 └── LICENSE
 ```
 
+`src/computador.c` is a legacy prototype and is not part of the current build configuration.
+
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [Testing](docs/testing.md)
+- [System Information Module](docs/modules/system-info.md)
+- [Testing Strategy](docs/testing.md)
 - [System Call Notes](docs/syscall-notes.md)
 
-## Learning & Development Log
+## Learning and Development
 
-Development notes, experiments, implementation decisions, and investigation results are recorded in:
+The project emphasizes understanding how Linux works internally rather than simply implementing features without investigating their underlying mechanisms.
 
-`docs/development-log/`
-
-The project emphasizes understanding how Linux works internally rather than simply implementing features without understanding their underlying mechanisms.
+Implementation decisions, experiments, limitations, and technical findings are documented as the project evolves.
 
 ## License
 
