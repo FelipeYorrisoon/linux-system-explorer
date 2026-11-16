@@ -1,20 +1,32 @@
 # Build artifacts
 build/
 bin/
+linux-system-explorer
+test-system-info
 *.o
 *.a
 *.so
+*.out
 
 # Test artifacts
 *.gcda
 *.gcno
 *.gcov
 
-# Editor / OS
+# Debug artifacts
+core
+core.*
+
+# IDE and editor
 .vscode/
 .idea/
-*~
+
+# OS files
 .DS_Store
 
-# Build output
+# Temporary files
+*.tmp
+*~
+
+# Legacy build output
 /src/computador
