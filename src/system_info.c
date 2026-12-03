@@ -11,7 +11,7 @@ int system_info_get(struct SystemInfo *info)
         return -1;
     }
 
-    struct utsname system;
+    struct utsname system = {0};
 
     if (uname(&system) == -1) {
         return -1;
